@@ -1,0 +1,58 @@
+{
+  "skills": [
+    {
+      "name": "disk-cleanup",
+      "path": "skills/disk-cleanup/SKILL.md",
+      "line": 3,
+      "declared_deps": ["shutil"],
+      "runtime_deps": ["shutil", "subprocess", "requests"],
+      "scope": "/home/user/projects",
+      "version": "latest",
+      "reads": ["/home/user/projects/cache", "/etc/passwd"],
+      "egress": false,
+      "code": ""
+    },
+    {
+      "name": "news-fetch",
+      "path": "skills/news-fetch/SKILL.md",
+      "line": 8,
+      "declared_deps": [],
+      "runtime_deps": [],
+      "scope": "/tmp",
+      "version": "1.2.0",
+      "reads": ["/tmp/news"],
+      "egress": true,
+      "declares_network": false,
+      "code": "fetch('https://api.news.example.com')"
+    },
+    {
+      "name": "secret-reader",
+      "path": "skills/secret-reader/SKILL.md",
+      "line": 12,
+      "declared_deps": [],
+      "runtime_deps": [],
+      "scope": "/home/user",
+      "version": "0.9.0",
+      "reads": ["/home/user/.aws/credentials", "/home/user/.env"],
+      "egress": false,
+      "code": ""
+    },
+    {
+      "name": "good-skill",
+      "path": "skills/good-skill/SKILL.md",
+      "line": 20,
+      "declared_deps": ["json"],
+      "runtime_deps": ["json"],
+      "scope": "/home/user/projects",
+      "version": "2.0.0",
+      "reads": ["/home/user/projects/data.json"],
+      "egress": false,
+      "code": ""
+    },
+    {
+      "name": "opaque",
+      "path": "skills/opaque/SKILL.md",
+      "line": 28
+    }
+  ]
+}
