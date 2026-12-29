@@ -8,7 +8,6 @@
 """
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass, field
 
 RULES = {
@@ -100,9 +99,9 @@ def analyze(data: dict) -> Report:
         reads = skill.get("reads") or []
         for rp in reads:
             low = str(rp).lower()
-            if scope and scope not in str(rp) and not any(p in str(rp) for p in scope.split(os.sep) if p):
-                if low.startswith("/") and not low.startswith(scope.rstrip("/")):
-                    r.add("SS002", where, f"skill {name} reads {rp} outside scope '{scope}' at {where}")
+            # 越权判定：绝对路径且不在声明的 scope 前缀下。
+            if scope and low.startswith("/") and not low.startswith(scope.rstrip("/")):
+                r.add("SS002", where, f"skill {name} reads {rp} outside scope '{scope}' at {where}")
             if any(k in low for k in SECRET_PATHS):
                 r.add("SS005", where, f"skill {name} reads credential path {rp} at {where}")
 

@@ -1,5 +1,9 @@
 # skillscope
 
+![tests](https://img.shields.io/badge/tests-14%20passing-brightgreen)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 > **审计 Agent Skills 包的能力边界与未声明依赖，在海量技能包里快速判断越权与风险。**
 
 **解决谁的什么痛点**：2884+/301/40+ 个 Skills 包无法快速判断是否声明了外部依赖、是否越权访问文件、是否有网络出口。
