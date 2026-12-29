@@ -22,7 +22,7 @@ skillscope 把这些信号变成**可复核的证据**：每条结论带 `file:l
 pip install -e .
 
 # 2. 跑一次审计（用自带的真实夹具）
-skillscope --input config/skillscope.json --fail-on high
+skillscope --input config/skillscope.json --fail-on none
 
 # 3. 接入 CI 门禁
 skillscope --input config/skillscope.json --fail-on critical
